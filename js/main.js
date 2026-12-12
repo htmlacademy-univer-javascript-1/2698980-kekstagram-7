@@ -1,3 +1,4 @@
 import {photos} from './data.js';
+import {renderPictures} from './pictures.js';
 
-void photos;
+renderPictures(photos);
