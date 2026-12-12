@@ -4,11 +4,14 @@ const picturesContainer = document.querySelector('.pictures');
 const pictureTemplate = document.querySelector('#picture').content.querySelector('.picture');
 
 const renderPictures = (photos) => {
+  picturesContainer.querySelectorAll('.picture').forEach((picture) => {
+    picture.remove();
+  });
+
   const fragment = document.createDocumentFragment();
 
   photos.forEach((photo) => {
     const picture = pictureTemplate.cloneNode(true);
-
     const image = picture.querySelector('.picture__img');
 
     image.src = photo.url;
