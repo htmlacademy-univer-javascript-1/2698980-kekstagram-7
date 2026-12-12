@@ -2,6 +2,7 @@ import {resetScale} from './scale.js';
 import {resetEffects} from './effects.js';
 import {sendData} from './api.js';
 import {showSuccessMessage, showErrorMessage} from './messages.js';
+import {setPreview, resetPreview} from './upload-preview.js';
 
 const MAX_HASHTAGS_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
@@ -82,6 +83,7 @@ const closeUploadForm = () => {
 
   resetScale();
   resetEffects();
+  resetPreview();
 
   document.removeEventListener('keydown', onDocumentKeydown);
 };
@@ -112,6 +114,7 @@ const openUploadForm = () => {
 
 uploadInput.addEventListener('change', () => {
   if (uploadInput.files.length > 0) {
+    setPreview(uploadInput.files[0]);
     openUploadForm();
   }
 });
