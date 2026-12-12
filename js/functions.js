@@ -37,6 +37,7 @@ const convertTimeToMinutes = (time) => {
   return hours * 60 + minutes;
 };
 
+// eslint-disable-next-line no-unused-vars
 const isMeetingWithinWorkday = (workStart, workEnd, meetingStart, meetingDuration) => {
   const start = convertTimeToMinutes(workStart);
   const end = convertTimeToMinutes(workEnd);
