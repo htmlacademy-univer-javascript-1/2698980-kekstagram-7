@@ -4,6 +4,7 @@ const bigPicture = document.querySelector('.big-picture');
 const bigPictureImage = bigPicture.querySelector('.big-picture__img img');
 const likesCount = bigPicture.querySelector('.likes-count');
 const commentsCount = bigPicture.querySelector('.comments-count');
+const commentsShownCount = bigPicture.querySelector('.comments-shown');
 const commentsList = bigPicture.querySelector('.social__comments');
 const caption = bigPicture.querySelector('.social__caption');
 
@@ -51,8 +52,8 @@ const renderComments = () => {
 
   commentsShown += nextComments.length;
 
-  commentCountBlock.textContent =
-    `${commentsShown} из ${currentComments.length} комментариев`;
+  commentsShownCount.textContent = commentsShown;
+  commentsCount.textContent = currentComments.length;
 
   if (commentsShown >= currentComments.length) {
     commentsLoader.classList.add('hidden');
