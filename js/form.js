@@ -1,3 +1,6 @@
+import {resetScale} from './scale.js';
+import {resetEffects} from './effects.js';
+
 const MAX_HASHTAGS_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
 const HASHTAG_PATTERN = /^#[a-zа-яё0-9]{1,19}$/i;
@@ -73,6 +76,9 @@ const closeUploadForm = () => {
   form.reset();
   uploadInput.value = '';
   pristine.reset();
+
+  resetScale();
+  resetEffects();
 
   document.removeEventListener('keydown', onDocumentKeydown);
 };
