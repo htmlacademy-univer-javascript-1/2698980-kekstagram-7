@@ -31,3 +31,16 @@ const extractDigits = function (value) {
 checkStringLength('проверяемая строка', 20);
 isPalindrome('топот');
 extractDigits('2023 год');
+const convertTimeToMinutes = (time) => {
+  const [hours, minutes] = time.split(':').map(Number);
+
+  return hours * 60 + minutes;
+};
+
+const isMeetingWithinWorkday = (workStart, workEnd, meetingStart, meetingDuration) => {
+  const start = convertTimeToMinutes(workStart);
+  const end = convertTimeToMinutes(workEnd);
+  const meeting = convertTimeToMinutes(meetingStart);
+
+  return meeting >= start && meeting + meetingDuration <= end;
+};
