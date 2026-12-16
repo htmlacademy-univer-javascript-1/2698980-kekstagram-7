@@ -106,12 +106,13 @@ function onDocumentKeydown(evt) {
 }
 
 const openUploadForm = () => {
+  resetScale();
+
   uploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
 
   document.addEventListener('keydown', onDocumentKeydown);
 };
-
 uploadInput.addEventListener('change', () => {
   if (uploadInput.files.length > 0) {
     setPreview(uploadInput.files[0]);
