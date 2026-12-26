@@ -63,7 +63,7 @@ slider.noUiSlider.on('update', () => {
   }
 
   const effect = EFFECTS[currentEffect];
-  const value = Number(slider.noUiSlider.get());
+  const value = slider.noUiSlider.get();
 
   effectValue.value = value;
   image.style.filter = `${effect.filter}(${value}${effect.unit})`;

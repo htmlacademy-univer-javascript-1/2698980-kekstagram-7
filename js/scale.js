@@ -9,6 +9,7 @@ const image = document.querySelector('.img-upload__preview img');
 
 const scaleImage = (value) => {
   scaleValue.value = `${value}%`;
+  scaleValue.setAttribute('value', `${value}%`);
   image.style.transform = `scale(${value / 100})`;
 };
 
