@@ -49,6 +49,7 @@ const showMessage = (type) => {
     }
   });
 
+  message.style.zIndex = '3';
   document.body.appendChild(message);
   document.addEventListener('keydown', onDocumentKeydown, true);
 };
