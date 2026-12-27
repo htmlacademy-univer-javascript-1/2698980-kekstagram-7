@@ -1,3 +1,4 @@
+import {isEscapeKey} from './util.js';
 import {resetScale} from './scale.js';
 import {resetEffects} from './effects.js';
 import {sendData} from './api.js';
@@ -92,7 +93,7 @@ function onDocumentKeydown(evt) {
   if (submitButton.disabled) {
     return;
   }
-  if (evt.key === 'Escape') {
+  if (isEscapeKey(evt)) {
     if (
       document.activeElement === hashtagInput ||
       document.activeElement === commentInput

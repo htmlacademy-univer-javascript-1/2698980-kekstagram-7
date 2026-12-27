@@ -28,11 +28,12 @@ const getDiscussedPhotos = (photos) =>
     secondPhoto.comments.length - firstPhoto.comments.length
   );
 
-const setActiveFilter = (button) => {
-  const activeButton = filters.querySelector('.img-filters__button--active');
+let activeButton = defaultFilter;
 
+const setActiveFilter = (button) => {
   activeButton.classList.remove('img-filters__button--active');
   button.classList.add('img-filters__button--active');
+  activeButton = button;
 };
 
 const initFilters = (photos) => {
