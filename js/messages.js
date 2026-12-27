@@ -1,3 +1,5 @@
+import {isEscapeKey} from './util.js';
+
 const ALERT_SHOW_TIME = 5000;
 
 const showAlert = (message) => {
@@ -34,7 +36,7 @@ const showMessage = (type) => {
   };
 
   function onDocumentKeydown(evt) {
-    if (evt.key === 'Escape') {
+    if (isEscapeKey(evt)) {
       evt.preventDefault();
       evt.stopPropagation();
       closeMessage();

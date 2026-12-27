@@ -1,3 +1,5 @@
+import {previewImage} from './upload-preview.js';
+
 const EFFECTS = {
   chrome: {
     filter: 'grayscale',
@@ -36,7 +38,6 @@ const EFFECTS = {
   }
 };
 
-const image = document.querySelector('.img-upload__preview img');
 const effectsList = document.querySelector('.effects__list');
 const effectLevel = document.querySelector('.img-upload__effect-level');
 const slider = document.querySelector('.effect-level__slider');
@@ -57,7 +58,7 @@ noUiSlider.create(slider, {
 
 slider.noUiSlider.on('update', () => {
   if (currentEffect === 'none') {
-    image.style.filter = '';
+    previewImage.style.filter = '';
     effectValue.value = '';
     return;
   }
@@ -66,7 +67,7 @@ slider.noUiSlider.on('update', () => {
   const value = slider.noUiSlider.get();
 
   effectValue.value = value;
-  image.style.filter = `${effect.filter}(${value}${effect.unit})`;
+  previewImage.style.filter = `${effect.filter}(${value}${effect.unit})`;
 });
 
 const applyEffect = (effectName) => {
@@ -74,7 +75,7 @@ const applyEffect = (effectName) => {
 
   if (effectName === 'none') {
     effectLevel.classList.add('hidden');
-    image.style.filter = '';
+    previewImage.style.filter = '';
     effectValue.value = '';
     return;
   }

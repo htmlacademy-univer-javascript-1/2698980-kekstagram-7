@@ -30,4 +30,4 @@ const setPreview = (file) => {
   });
 };
 
-export {setPreview, resetPreview};
+export {previewImage, setPreview, resetPreview};
